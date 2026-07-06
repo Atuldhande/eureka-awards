@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eureka Awards</title>
+<style>
+  :root {
+    --purple: #5C3DB7;
+    --purple-dark: #3C2589;
+    --purple-light: #EAE6FF;
+    --purple-mid: #7C5CBF;
+    --gold: #F5A623;
+    --bg: #F7F5FF;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --gray-border: #E5E7EB;
+    --text: #1F2937;
+    --text-light: #6B7280;
+    --green: #10B981;
+    --green-light: #D1FAE5;
+    --red: #EF4444;
+    --red-light: #FEE2E2;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header { background: var(--purple-dark); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; position: sticky; top: 0; z-index: 100; }
+  .header-logo { display: flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+  .logo-mark { font-size: 22px; font-weight: 700; color: white; }
+  .header-title { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
+  .header-user { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--purple-mid); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: white; border: 2px solid rgba(255,255,255,0.3); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 60%, #7B5FD4 100%); color: white; padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .hero::after { content: ''; position: absolute; bottom: -30px; left: 10%; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 4px 14px; border-radius: 20px; font-size: 12px; margin-bottom: 1rem; }
+  .hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .hero h2 { font-size: 1.1rem; font-weight: 400; opacity: 0.85; margin-bottom: 0.75rem; }
+  .hero p { font-size: 0.9rem; opacity: 0.7; max-width: 500px; margin: 0 auto; }
+
+  /* MAIN */
+  .main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .section-title::before { content: ''; width: 3px; height: 18px; background: var(--purple); border-radius: 2px; display: inline-block; }
+
+  /* AWARD CARDS */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .award-card { background: white; border: 1.5px solid var(--gray-border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+  .award-card:hover { border-color: var(--purple); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,61,183,0.12); }
+  .award-card .award-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 0.75rem; }
+  .award-card .award-badge { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; color: var(--purple); background: var(--purple-light); padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 0.4rem; }
+  .award-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .award-card p { font-size: 0.78rem; color: var(--text-light); line-height: 1.5; margin-bottom: 0.75rem; }
+  .award-card .award-meta { display: flex; flex-direction: column; gap: 3px; }
+  .award-card .meta-row { font-size: 0.72rem; color: var(--text-light); display: flex; align-items: center; gap: 4px; }
+  .award-card .meta-row span:first-child { font-weight: 500; color: var(--text); }
+
+  /* ADMIN / APPROVER CARDS */
+  .tool-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .tool-card { background: white; border: 1.5px solid var(--gray-border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start; gap: 0.75rem; }
+  .tool-card:hover { border-color: var(--purple); transform: translateY(-1px); }
+  .tool-card-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .tool-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .tool-card p { font-size: 0.75rem; color: var(--text-light); line-height: 1.4; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; display: none; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: white; border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+  .modal-header { background: linear-gradient(135deg, var(--purple-dark), var(--purple)); color: white; padding: 1.25rem 1.5rem; border-radius: 16px 16px 0 0; position: sticky; top: 0; z-index: 10; }
+  .modal-header h2 { font-size: 1.1rem; font-weight: 600; }
+  .modal-header p { font-size: 0.8rem; opacity: 0.8; margin-top: 3px; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 1.5rem; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text); margin-bottom: 0.35rem; }
+  .form-group label span.req { color: var(--red); margin-left: 2px; }
+  .form-control { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-border); border-radius: 8px; font-size: 0.875rem; background: white; color: var(--text); transition: border-color 0.15s; outline: none; }
+  .form-control:focus { border-color: var(--purple); }
+  .form-control[readonly] { background: var(--gray-light); color: var(--text-light); }
+  textarea.form-control { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* BUTTONS */
+  .btn { padding: 9px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary { background: var(--purple); color: white; }
+  .btn-primary:hover { background: var(--purple-dark); }
+  .btn-secondary { background: white; color: var(--text); border: 1.5px solid var(--gray-border); }
+  .btn-secondary:hover { border-color: var(--purple); color: var(--purple); }
+  .btn-success { background: var(--green); color: white; }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-sm { padding: 5px 12px; font-size: 0.78rem; }
+  .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--gray-border); }
+
+  /* STATUS BADGES */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.3px; }
+  .badge-pending { background: var(--amber-light); color: #92400E; }
+  .badge-approved { background: var(--green-light); color: #065F46; }
+  .badge-rejected { background: var(--red-light); color: #991B1B; }
+
+  /* TABLE */
+  .table-wrap { background: white; border-radius: var(--radius); border: 1.5px solid var(--gray-border); overflow: hidden; margin-bottom: 2rem; }
+  .table-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--gray-border); gap: 0.75rem; flex-wrap: wrap; }
+  .table-head h3 { font-size: 0.9rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--gray-light); text-align: left; padding: 10px 14px; font-size: 0.75rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--gray-border); }
+  td { padding: 10px 14px; font-size: 0.82rem; border-bottom: 1px solid var(--gray-border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FAFAF9; }
+
+  /* ANALYTICS */
+  .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .stat-card { background: white; border: 1.5px solid var(--gray-border); border-radius: 10px; padding: 1rem; text-align: center; }
+  .stat-card .stat-val { font-size: 1.75rem; font-weight: 700; color: var(--purple); line-height: 1; margin-bottom: 4px; }
+  .stat-card .stat-lbl { font-size: 0.72rem; color: var(--text-light); font-weight: 500; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 2px; background: var(--gray-light); border-radius: 8px; padding: 3px; margin-bottom: 1.5rem; overflow-x: auto; }
+  .tab { padding: 7px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 500; cursor: pointer; color: var(--text-light); border: none; background: none; white-space: nowrap; transition: all 0.15s; }
+  .tab.active { background: white; color: var(--purple); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  /* ALERT */
+  .alert { padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem; }
+  .alert-info { background: var(--purple-light); color: var(--purple-dark); border: 1px solid #C4B5FD; }
+  .alert-success { background: var(--green-light); color: #065F46; border: 1px solid #A7F3D0; }
+  .alert-warning { background: var(--amber-light); color: #92400E; border: 1px solid #FDE68A; }
+  .alert-error { background: var(--red-light); color: #991B1B; border: 1px solid #FCA5A5; }
+
+  /* MISC */
+  .slot-info { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-light); background: var(--gray-light); padding: 6px 10px; border-radius: 6px; margin-bottom: 1rem; }
+  .divider { border: none; border-top: 1px solid var(--gray-border); margin: 1.25rem 0; }
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-light); }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 0.75rem; }
+  .empty-state h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+  .search-box { padding: 7px 12px; border: 1.5px solid var(--gray-border); border-radius: 8px; font-size: 0.82rem; outline: none; width: 200px; }
+  .search-box:focus { border-color: var(--purple); }
+  select.filter-select { padding: 7px 10px; border: 1.5px solid var(--gray-border); border-radius: 8px; font-size: 0.82rem; outline: none; background: white; cursor: pointer; }
+  select.filter-select:focus { border-color: var(--purple); }
+  .loading { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 2rem; color: var(--text-light); font-size: 0.875rem; }
+  .spinner { width: 18px; height: 18px; border: 2px solid var(--gray-border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .toast { position: fixed; top: 72px; right: 1.5rem; background: var(--text); color: white; padding: 0.75rem 1.25rem; border-radius: 10px; font-size: 0.85rem; z-index: 999; max-width: 320px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: none; }
+  .toast.show { display: block; animation: slide-in 0.3s ease; }
+  .toast.success { background: #065F46; }
+  .toast.error { background: #991B1B; }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+  .page { display: none; }
+  .page.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <span class="logo-mark">⟩</span>
+    <span style="opacity:0.5;margin:0 6px;">|</span>
+    <span class="header-title">Eureka Awards</span>
+  </div>
+  <div style="position:relative;">
+    <div class="header-user" id="headerUser" onclick="toggleViewSwitcher()" style="cursor:pointer;user-select:none;">
+      <div class="avatar" id="userAvatar">BD</div>
+      <span id="userEmail" style="font-size:12px;opacity:0.85;">Baliram Dhande, Atul</span>
+      <span style="font-size:10px;opacity:0.6;margin-left:4px;">▾</span>
+    </div>
+    <div id="viewSwitcher" style="display:none;position:absolute;top:48px;right:0;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.18);min-width:290px;z-index:999;overflow:hidden;border:1px solid #E5E7EB;">
+      <div style="padding:10px 14px 8px;border-bottom:1px solid #F3F4F6;">
+        <div style="font-size:11px;font-weight:600;color:#6B7280;letter-spacing:0.6px;">SWITCH VIEW / USER</div>
+      </div>
+      <div style="padding:6px;max-height:480px;overflow-y:auto;">
+        <div style="padding:4px 0 2px 8px;font-size:10px;font-weight:700;color:#9CA3AF;letter-spacing:0.5px;">ADMIN</div>
+        <div class="sw-item" onclick="switchUser('atul.baliram.dhande')">
+          <div class="sw-av" style="background:#EAE6FF;color:#5C3DB7;">AB</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Atul Baliram Dhande</div><div class="sw-role">Admin · Full access</div></div>
+          <span class="sw-badge" style="background:#EAE6FF;color:#5C3DB7;">Admin</span>
+        </div>
+        <div style="padding:6px 0 2px 8px;font-size:10px;font-weight:700;color:#9CA3AF;letter-spacing:0.5px;border-top:1px solid #F3F4F6;margin-top:4px;">MANAGERS / APPROVERS</div>
+        <div class="sw-item" onclick="switchUser('sham.sesham.raja')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">SS</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Sham Sesham Raja</div><div class="sw-role">DU01/05/06/09/15 · SuperLead, Client Impact</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('niranjan.narayana')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">NN</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Niranjan Narayana</div><div class="sw-role">DU02/16 · All awards</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('chetan.krishnamurthy')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">CK</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Chetan Krishnamurthy</div><div class="sw-role">DU03/08 · All awards</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('uppala.shravan.kumar')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">US</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Uppala Shravan Kumar</div><div class="sw-role">DU13 · All awards</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('f.paresh.temghare')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">FP</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">F Paresh Temghare</div><div class="sw-role">DU12 · SuperLead, Client Impact</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('j.rajaram.bhat')">
+          <div class="sw-av" style="background:#D1FAE5;color:#059669;">JR</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">J Rajaram Bhat</div><div class="sw-role">DU10/11 · All awards</div></div>
+          <span class="sw-badge" style="background:#D1FAE5;color:#059669;">Approver</span>
+        </div>
+        <div style="padding:6px 0 2px 8px;font-size:10px;font-weight:700;color:#9CA3AF;letter-spacing:0.5px;border-top:1px solid #F3F4F6;margin-top:4px;">EMPLOYEES</div>
+        <div class="sw-item" onclick="switchUser('sumeet.chandiramani')">
+          <div class="sw-av" style="background:#DBEAFE;color:#2563EB;">SC</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Sumeet Chandiramani</div><div class="sw-role">ML6 · AD-Consumer Sales · DU02</div></div>
+          <span class="sw-badge" style="background:#DBEAFE;color:#2563EB;">Employee</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('chellamuthu.ramasamy')">
+          <div class="sw-av" style="background:#DBEAFE;color:#2563EB;">CR</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Chellamuthu Ramasamy</div><div class="sw-role">ML6 · CS-Credits & Collections · DU12</div></div>
+          <span class="sw-badge" style="background:#DBEAFE;color:#2563EB;">Employee</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('samarjit.samanta')">
+          <div class="sw-av" style="background:#DBEAFE;color:#2563EB;">SS</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Samarjit Samanta</div><div class="sw-role">ML7 · AD-Online Sales · DU16</div></div>
+          <span class="sw-badge" style="background:#DBEAFE;color:#2563EB;">Employee</span>
+        </div>
+        <div class="sw-item" onclick="switchUser('g.gnanapradeep')">
+          <div class="sw-av" style="background:#DBEAFE;color:#2563EB;">GG</div>
+          <div style="flex:1;min-width:0;"><div class="sw-name">Gowrugolla Gnanapradeep</div><div class="sw-role">ML6 · Corporate Systems CFM · DU05</div></div>
+          <span class="sw-badge" style="background:#DBEAFE;color:#2563EB;">Employee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .sw-item { display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:background 0.12s; }
+  .sw-item:hover { background:#F9FAFB; }
+  .sw-item.sw-active { background:#F5F3FF; }
+  .sw-av { width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0; }
+  .sw-name { font-size:0.81rem;font-weight:500;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+  .sw-role { font-size:0.68rem;color:#6B7280;margin-top:1px; }
+  .sw-badge { font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0; }
+</style>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- AUTO-DETECT MODAL (simulates SSO — no password needed) -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header" style="border-radius:16px 16px 0 0;">
+      <h2>Welcome to Eureka Awards</h2>
+      <p>Your identity is detected from Accenture SSO</p>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info" style="margin-bottom:1rem;font-size:0.82rem;">
+        🔐 Signing you in automatically via your Accenture account.
+      </div>
+      <div class="form-group">
+        <label>Detected user ID</label>
+        <input class="form-control" id="loginEmail" style="background:#F0FDF4;border-color:#86EFAC;font-weight:500;" readonly />
+      </div>
+      <div class="form-group">
+        <label>Full name</label>
+        <input class="form-control" id="loginName" style="background:#F0FDF4;border-color:#86EFAC;" readonly />
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-light);margin-bottom:1rem;">Not you? Enter your Accenture Enterprise ID below to switch.</p>
+      <div class="form-group">
+        <label>Enterprise ID (override)</label>
+        <input class="form-control" id="loginOverride" type="text" placeholder="e.g. atul.baliram.dhande" oninput="previewOverride(this.value)" />
+        <div id="overridePreview" style="font-size:0.75rem;margin-top:4px;color:var(--text-light);"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOMINATION MODAL -->
+<div class="modal-overlay" id="nominateModal">
+  <div class="modal" style="max-width:600px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.4rem 1rem;border-bottom:1px solid var(--gray-border);">
+      <h2 id="nominateModalTitle" style="font-size:1.05rem;font-weight:600;">Nominate for Award</h2>
+      <button class="modal-close" style="position:static;background:var(--gray-light);color:var(--text);width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;" onclick="closeModal('nominateModal')">✕</button>
+    </div>
+    <div class="modal-body" style="padding:1.25rem 1.4rem;">
+      <!-- Award info link -->
+      <div id="nominateAlertBox"></div>
+      <div style="margin-bottom:1.1rem;">
+        <a href="#" id="viewAwardInfoLink" onclick="return false;" style="font-size:0.82rem;color:var(--purple);display:inline-flex;align-items:center;gap:5px;text-decoration:none;">
+          <span style="width:16px;height:16px;border-radius:50%;background:var(--purple);color:white;font-size:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;">i</span>
+          View Award Information
+        </a>
+      </div>
+
+      <!-- Row 1: Award Type + Award Cycle -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Award type</label>
+          <input class="form-control" id="fieldAwardType" readonly />
+        </div>
+        <div class="form-group">
+          <label>Award cycle</label>
+          <input class="form-control" id="fieldAwardCycle" readonly />
+        </div>
+      </div>
+
+      <!-- Row 2: Your ID + Your Name -->
+      <div class="form-row">
+        <div class="form-group">
+          <label id="labelYourId">Your ID <span class="req">*</span></label>
+          <input class="form-control" id="fieldYourId" style="background:#F0FDF4;border-color:#86EFAC;" readonly />
+        </div>
+        <div class="form-group">
+          <label id="labelYourName">Your name</label>
+          <input class="form-control" id="fieldYourName" style="background:#F0FDF4;border-color:#86EFAC;" readonly />
+        </div>
+      </div>
+
+      <!-- Peer/Team: Nominee ID + Name (hidden for self-nom) -->
+      <div id="nomineeRowGroup">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nominee ID / email <span class="req">*</span></label>
+            <input class="form-control" id="nomineeEmail" type="email" placeholder="nominee@accenture.com" oninput="lookupNominee()" />
+            <div id="lookupStatus" style="font-size:0.73rem;margin-top:3px;color:var(--text-light);"></div>
+          </div>
+          <div class="form-group">
+            <label>Nominee name</label>
+            <input class="form-control" id="nomineeName" readonly placeholder="Auto-populated" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Select DU + Manager/Approver -->
+      <div class="form-row">
+        <div class="form-group">
+          <label id="labelSelectDU">Select DU <span class="req">*</span></label>
+          <select class="form-control" id="fieldSelectDU" onchange="onDUChange()" style="cursor:pointer;">
+            <option value="">— Select DU —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="labelApprover">Manager (Approver)</label>
+          <select class="form-control" id="fieldApprover" style="cursor:pointer;">
+            <option value="">— Auto-populated from DU —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 4: Project Name -->
+      <div class="form-group">
+        <label>Project name <span class="req">*</span></label>
+        <select class="form-control" id="fieldProject" onchange="onProjectChange()" style="cursor:pointer;">
+          <option value="">— Select project —</option>
+        </select>
+      </div>
+
+      <!-- Slot info -->
+      <div id="slotWarning" class="alert" style="display:none;margin-bottom:0.75rem;"></div>
+
+      <!-- Citation -->
+      <div class="form-group">
+        <label>Citation (describe your achievements) <span class="req">*</span></label>
+        <textarea class="form-control" id="nominationJustification" rows="4" placeholder="Describe your achievements and impact..."></textarea>
+      </div>
+
+      <div class="modal-actions" style="margin-top:1rem;">
+        <button class="btn btn-secondary" onclick="closeModal('nominateModal')">Cancel</button>
+        <button class="btn btn-primary" style="min-width:160px;" onclick="submitNomination()">Submit nomination</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPROVAL MODAL -->
+<div class="modal-overlay" id="approvalModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <h2 id="approvalModalTitle">Review nomination</h2>
+      <p>Make a decision on this nomination</p>
+      <button class="modal-close" onclick="closeModal('approvalModal')">✕</button>
+    </div>
+    <div class="modal-body" id="approvalModalBody"></div>
+  </div>
+</div>
+
+<!-- AWARDEE DETAIL MODAL -->
+<div class="modal-overlay" id="awardeeModal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header">
+      <h2>Award details</h2>
+      <button class="modal-close" onclick="closeModal('awardeeModal')">✕</button>
+    </div>
+    <div class="modal-body" id="awardeeModalBody"></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="homePage">
+    <div id="heroSection">
+      <div style="text-align:center;padding:2rem 1rem 1rem;">
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.8px;color:var(--purple);background:var(--purple-light);display:inline-block;padding:3px 12px;border-radius:20px;margin-bottom:0.75rem;">EUREKA AWARDS</div>
+        <h1 style="font-size:1.6rem;font-weight:700;margin-bottom:0.4rem;">Hi <span id="heroName" style="color:var(--purple);">there</span>!</h1>
+        <p style="color:var(--text-light);font-size:0.9rem;max-width:460px;margin:0 auto;">Recognize outstanding achievements and drive innovation through meaningful recognition across our organization.</p>
+      </div>
+    </div>
+
+    <div id="mainContent">
+      <!-- Not logged in state -->
+      <div id="notLoggedIn" style="text-align:center;padding:3rem 1rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
+        <h2 style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">Detecting your Accenture identity...</h2>
+        <p style="color:var(--text-light);font-size:0.875rem;margin-bottom:1.5rem;">You'll be signed in automatically via SSO.</p>
+        <div class="spinner" style="margin:0 auto;"></div>
+      </div>
+
+      <!-- Logged-in content -->
+      <div id="loggedInContent" style="display:none;">
+        <div class="section-title">Self Nominations</div>
+        <div class="awards-grid" id="selfNomGrid"></div>
+
+        <div class="section-title" style="margin-top:0.5rem;">Team Nominations</div>
+        <div class="awards-grid" id="teamNomGrid"></div>
+
+        <div id="adminToolsSection" style="display:none;">
+          <div class="section-title" style="margin-top:0.5rem;">Admin tools</div>
+          <div class="tool-cards" id="adminToolCards"></div>
+        </div>
+
+        <div id="approverToolsSection" style="display:none;">
+          <div class="section-title" style="margin-top:0.5rem;">Approver tools</div>
+          <div class="tool-cards" id="approverToolCards"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPROVE NOMINATIONS PAGE -->
+  <div class="page" id="approvePage">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="goHome()">← Back</button>
+      <h2 style="font-size:1.1rem;font-weight:600;">Approve nominations</h2>
+    </div>
+    <div class="tabs" id="approveTabBar"></div>
+    <div class="table-wrap">
+      <div class="table-head">
+        <h3 id="approveTableTitle">Pending nominations</h3>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <input class="search-box" type="text" placeholder="Search nominee..." oninput="filterApproveTable(this.value)" />
+          <select class="filter-select" onchange="filterApproveByStatus(this.value)">
+            <option value="">All status</option>
+            <option value="Nominated">Pending</option>
+            <option value="Approve">Approved</option>
+            <option value="Reject">Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div id="approveTableBody"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- AWARDEES PAGE -->
+  <div class="page" id="awardeePage">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="goHome()">← Back</button>
+      <h2 style="font-size:1.1rem;font-weight:600;">Awardee list</h2>
+    </div>
+    <div class="analytics-grid" id="awardeeStats"></div>
+    <div class="table-wrap">
+      <div class="table-head">
+        <h3>Award winners</h3>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <input class="search-box" type="text" placeholder="Search..." oninput="filterAwardeeTable(this.value)" />
+          <select class="filter-select" onchange="filterAwardeeByAward(this.value)" id="awardFilterSelect">
+            <option value="">All awards</option>
+            <option value="AutomationNinja">Automation Ninja</option>
+            <option value="AIWizard">AI Wizard</option>
+            <option value="ClientImpact">Client Impact Champion</option>
+            <option value="SuperLead">Super Lead</option>
+          </select>
+        </div>
+      </div>
+      <div id="awardeeTableBody"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- ADMIN ANALYTICS PAGE -->
+  <div class="page" id="analyticsPage">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="goHome()">← Back</button>
+      <h2 style="font-size:1.1rem;font-weight:600;">Analytics & reports</h2>
+    </div>
+    <div class="analytics-grid" id="analyticsStats"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+      <div class="table-wrap">
+        <div class="table-head"><h3>By award</h3></div>
+        <div id="byAwardChart"></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-head"><h3>By DU</h3></div>
+        <div id="byDUChart"></div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-head">
+        <h3>All nominations</h3>
+        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+      <div id="allNomTableBody"></div>
+    </div>
+  </div>
+
+  <!-- SLOT MANAGEMENT PAGE -->
+  <div class="page" id="slotsPage">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+      <button class="btn btn-secondary btn-sm" onclick="goHome()">← Back</button>
+      <h2 style="font-size:1.1rem;font-weight:600;">Slot management</h2>
+    </div>
+    <div class="alert alert-info">ℹ️ Unutilized slots automatically carry over to the next month. Total available slots = base slots + carried-over slots from previous months.</div>
+    <div class="tabs" id="slotTabBar"></div>
+    <div id="slotTableBody"></div>
+  </div>
+
+</main>
+
+<script>
+// ─── SHAREPOINT CONFIG ────────────────────────────────────────────────────────
+const SP = {
+  // Your main awards site
+  siteUrl: 'https://ts.accenture.com/sites/Atul',
+  // Your nominations list
+  nominationsList: 'EurekaAwardsMain',
+  // Your slots/approver list
+  slotsList: 'AwardSlots',
+  // Employee directory - different site
+  employeeSiteUrl: 'https://ts.accenture.com/sites/IndiaGalaxyTeamSite',
+  employeeList: 'Teamlist',
+  // Admin email
+  adminEmail: 'atul.baliram.dhande@accenture.com',
+};
+
+// ─── SHAREPOINT API HELPERS ───────────────────────────────────────────────────
+
+// Get request digest (needed for POST/PATCH calls to SharePoint)
+async function getRequestDigest() {
+  const r = await fetch(`${SP.siteUrl}/_api/contextinfo`, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json;odata=verbose' },
+    credentials: 'include'
+  });
+  const d = await r.json();
+  return d.d.GetContextWebInformation.FormDigestValue;
+}
+
+// Generic GET from SharePoint list
+async function spGet(siteUrl, listName, filter = '', select = '') {
+  let url = `${siteUrl}/_api/web/lists/getbytitle('${listName}')/items?$top=5000`;
+  if (select) url += `&$select=${select}`;
+  if (filter) url += `&$filter=${filter}`;
+  const r = await fetch(url, {
+    headers: { 'Accept': 'application/json;odata=verbose' },
+    credentials: 'include'
+  });
+  const d = await r.json();
+  return d.d.results;
+}
+
+// POST new item to SharePoint list
+async function spPost(listName, data) {
+  const digest = await getRequestDigest();
+  const r = await fetch(`${SP.siteUrl}/_api/web/lists/getbytitle('${listName}')/items`, {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json;odata=verbose',
+      'Content-Type': 'application/json;odata=verbose',
+      'X-RequestDigest': digest
+    },
+    credentials: 'include',
+    body: JSON.stringify({ '__metadata': { 'type': `SP.Data.${listName}ListItem` }, ...data })
+  });
+  return await r.json();
+}
+
+// PATCH (update) existing item in SharePoint list
+async function spPatch(listName, itemId, data) {
+  const digest = await getRequestDigest();
+  await fetch(`${SP.siteUrl}/_api/web/lists/getbytitle('${listName}')/items(${itemId})`, {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json;odata=verbose',
+      'Content-Type': 'application/json;odata=verbose',
+      'X-RequestDigest': digest,
+      'X-HTTP-Method': 'MERGE',
+      'IF-MATCH': '*'
+    },
+    credentials: 'include',
+    body: JSON.stringify({ '__metadata': { 'type': `SP.Data.${listName}ListItem` }, ...data })
+  });
+}
+
+// Get current logged-in SharePoint user
+async function spGetCurrentUser() {
+  const r = await fetch(`${SP.siteUrl}/_api/web/currentuser?$select=Title,Email,LoginName`, {
+    headers: { 'Accept': 'application/json;odata=verbose' },
+    credentials: 'include'
+  });
+  const d = await r.json();
+  return d.d;
+}
+
+// Check if current user is in a specific SharePoint group
+async function spIsUserInGroup(groupName) {
+  try {
+    const r = await fetch(
+      `${SP.siteUrl}/_api/web/sitegroups/getbyname('${groupName}')/users?$filter=Email eq '${currentUser.email}'`,
+      { headers: { 'Accept': 'application/json;odata=verbose' }, credentials: 'include' }
+    );
+    const d = await r.json();
+    return d.d.results.length > 0;
+  } catch(e) { return false; }
+}
+
+// ─── DATA STORE ───────────────────────────────────────────────────────────────
+let currentUser = null;
+let currentAward = null;
+let EMPLOYEES = []; // loaded from SharePoint Teamlist
+let nominations = []; // loaded from SharePoint EurekaAwardsMain
+let SLOT_DATA = []; // loaded from SharePoint AwardSlots
+let userIsAdmin = false;
+let userIsApprover = false;
+
+// Fallback employee data (used only if SharePoint Teamlist is unreachable)
+const EMPLOYEES_FALLBACK = [
+  { id:'mahesh.s.daithankar', name:'Mahesh Sakharam Daithankar', email:'mahesh.s.daithankar@accenture.com', level:8, gender:'Male', project:'Smoky - Captive', du:'US-CMT-C&M-AT&T-01', contact:'9372919544', supervisor:'mini.francis' },
+  { id:'nasir.loladia', name:'Nasir Abdulsattar Loladia', email:'nasir.loladia@accenture.com', level:7, gender:'Male', project:'Commissions – Captive', du:'US-CMT-C&M-AT&T-01', contact:'9741127882', supervisor:'gotur.vikram' },
+  { id:'surej.joseph.mathew', name:'Surej Joseph Mathew', email:'surej.joseph.mathew@accenture.com', level:7, gender:'Male', project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', contact:'9916241292', supervisor:'abhisheka.krovi' },
+  { id:'g.gnanapradeep', name:'Gowrugolla Gnanapradeep', email:'g.gnanapradeep@accenture.com', level:6, gender:'Male', project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', contact:'9845673980', supervisor:'sriram.sk' },
+  { id:'chellamuthu.ramasamy', name:'Chellamuthu Ramasamy', email:'chellamuthu.ramasamy@accenture.com', level:6, gender:'Male', project:'CS - Credits & Collections', du:'US-CMT-C&M-AT&T-12', contact:'9243044668', supervisor:'stephen.t.mince' },
+  { id:'s.thyagaraja', name:'Shivakanth T', email:'s.thyagaraja@accenture.com', level:6, gender:'Male', project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', contact:'9722469336', supervisor:'ezhil.anbarasu' },
+  { id:'sham.sesham.raja', name:'Sham Sesham Raja', email:'sham.sesham.raja@accenture.com', level:6, gender:'Male', project:'Smoky SCM Core Maintenance', du:'US-CMT-C&M-AT&T-08', contact:'9444260136', supervisor:'erin.m.wolicker' },
+  { id:'sumeet.chandiramani', name:'Sumeet Chandiramani', email:'sumeet.chandiramani@accenture.com', level:6, gender:'Male', project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', contact:'9886060299', supervisor:'ezhil.anbarasu' },
+  { id:'samarjit.samanta', name:'Samarjit Samanta', email:'samarjit.samanta@accenture.com', level:7, gender:'Male', project:'AD-Online Sales', du:'US-CMT-C&M-AT&T-16', contact:'9591411188', supervisor:'vachaspati.vempati' },
+  { id:'sumanth.prabhu', name:'Sumanth Prabhu', email:'sumanth.prabhu@accenture.com', level:8, gender:'Male', project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', contact:'9900626946', supervisor:'abhisheka.krovi' },
+  { id:'devan.karthick', name:'Devan Karthick', email:'devan.karthick@accenture.com', level:7, gender:'Male', project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', contact:'9876543210', supervisor:'niranjan.narayana' },
+  { id:'y.nallabothala', name:'Y Nallabothala', email:'y.nallabothala@accenture.com', level:6, gender:'Male', project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', contact:'9876500001', supervisor:'chetan.krishnamurthy' },
+  { id:'bhuvan.b.arora', name:'Bhuvan B Arora', email:'bhuvan.b.arora@accenture.com', level:6, gender:'Male', project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', contact:'9876500002', supervisor:'chetan.krishnamurthy' },
+  { id:'shyam.sundar.biswal', name:'Shyam Sundar Biswal', email:'shyam.sundar.biswal@accenture.com', level:6, gender:'Male', project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', contact:'9876500003', supervisor:'sham.sesham.raja' },
+  { id:'sandeep.soman', name:'Sandeep Soman', email:'sandeep.soman@accenture.com', level:6, gender:'Male', project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', contact:'9876500004', supervisor:'niranjan.narayana' },
+  { id:'r.rajasekhar.reddy', name:'R Rajasekhar Reddy', email:'r.rajasekhar.reddy@accenture.com', level:7, gender:'Male', project:'Smoky SCM AD', du:'US-CMT-C&M-AT&T-08', contact:'9876500005', supervisor:'chetan.krishnamurthy' },
+  { id:'atul.baliram.dhande', name:'Baliram Dhande, Atul', email:'atul.baliram.dhande@accenture.com', level:8, gender:'Male', project:'Governance & PMO', du:'US-CMT-C&M-AT&T-01', contact:'9999999999', supervisor:'admin' },
+  { id:'niranjan.narayana', name:'Niranjan Narayana', email:'niranjan.narayana@accenture.com', level:8, gender:'Male', project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', contact:'9700000001', supervisor:'sriram.sk' },
+  { id:'chetan.krishnamurthy', name:'Chetan Krishnamurthy', email:'chetan.krishnamurthy@accenture.com', level:8, gender:'Male', project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', contact:'9700000002', supervisor:'sriram.sk' },
+  { id:'uppala.shravan.kumar', name:'Uppala Shravan Kumar', email:'uppala.shravan.kumar@accenture.com', level:8, gender:'Male', project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', contact:'9700000003', supervisor:'sriram.sk' },
+  { id:'f.paresh.temghare', name:'F Paresh Temghare', email:'f.paresh.temghare@accenture.com', level:8, gender:'Male', project:'CS - Digital Support', du:'US-CMT-C&M-AT&T-12', contact:'9700000004', supervisor:'sriram.sk' },
+  { id:'j.rajaram.bhat', name:'J Rajaram Bhat', email:'j.rajaram.bhat@accenture.com', level:8, gender:'Male', project:'APS Indirect Channel Trans', du:'US-CMT-C&M-AT&T-11', contact:'9700000005', supervisor:'h.bhatawadekar' },
+  { id:'h.tanaya.nayak', name:'H Tanaya Nayak', email:'h.tanaya.nayak@accenture.com', level:8, gender:'Male', project:'AD-Online Sales', du:'SE-NA-SOCMTAT&T4', contact:'9700000006', supervisor:'nandita.a.sahu' },
+  { id:'jyothikala.kotha', name:'Jyothikala Kotha', email:'jyothikala.kotha@accenture.com', level:7, gender:'Female', project:'Governance & PMO', du:'US-CMT-C&M-AT&T-01', contact:'9700000007', supervisor:'sham.sesham.raja' },
+  { id:'kumaran.veeramani', name:'Kumaran Veeramani', email:'kumaran.veeramani@accenture.com', level:7, gender:'Male', project:'Smoky SCM AD', du:'US-CMT-C&M-AT&T-08', contact:'9700000008', supervisor:'chetan.krishnamurthy' },
+];
+
+// ─── LOAD DATA FROM SHAREPOINT ────────────────────────────────────────────────
+
+async function loadEmployees() {
+  try {
+    // Try to load from your real Teamlist SharePoint list
+    const items = await spGet(
+      SP.employeeSiteUrl,
+      SP.employeeList,
+      '',
+      'Title,Email_x0020_Address,Management_x0020_Level,Project,DU,Contact_x0020_Number,Supervisor,Enterprise_x0020_ID'
+    );
+    if (items && items.length > 0) {
+      EMPLOYEES = items.map(i => ({
+        id: (i.Enterprise_x0020_ID || i.Email_x0020_Address?.split('@')[0] || '').toLowerCase(),
+        name: i.Title || '',
+        email: (i.Email_x0020_Address || '').toLowerCase(),
+        level: parseInt(i.Management_x0020_Level) || 6,
+        project: i.Project || '',
+        du: i.DU || '',
+        contact: i.Contact_x0020_Number || '',
+        supervisor: i.Supervisor || '',
+      }));
+      console.log(`✅ Loaded ${EMPLOYEES.length} employees from SharePoint`);
+    } else {
+      throw new Error('Empty results');
+    }
+  } catch(e) {
+    console.warn('⚠️ Could not load from SharePoint Teamlist, using fallback data:', e);
+    EMPLOYEES = EMPLOYEES_FALLBACK;
+  }
+}
+
+async function loadNominations() {
+  try {
+    const items = await spGet(
+      SP.siteUrl,
+      SP.nominationsList,
+      '',
+      'ID,Nominee,NomineeName,Award_x005f_Type,Approver,Description,Status,Rejection_x005f_Reason,Nomination_x005f_Type,Month,NominatedBy,DU,Project,Created'
+    );
+    nominations = items.map(i => ({
+      id: i.ID,
+      nominee: i.Nominee || '',
+      nomineeName: i.NomineeName || '',
+      award: i.Award_x005f_Type || '',
+      awardName: awardIdToName(i.Award_x005f_Type),
+      approver: i.Approver || '',
+      description: i.Description || '',
+      status: i.Status || 'Nominated',
+      rejectionReason: i.Rejection_x005f_Reason || '',
+      month: i.Month || '',
+      du: i.DU || '',
+      project: i.Project || '',
+      nominatedBy: i.NominatedBy || '',
+      createdDate: (i.Created || '').slice(0, 10),
+    }));
+    console.log(`✅ Loaded ${nominations.length} nominations from SharePoint`);
+  } catch(e) {
+    console.warn('⚠️ Could not load nominations:', e);
+    nominations = [];
+  }
+}
+
+async function loadSlots() {
+  try {
+    const items = await spGet(
+      SP.siteUrl,
+      SP.slotsList,
+      '',
+      'AwardType,Project,DU,Approver,Month,SlotsAllotted'
+    );
+    SLOT_DATA = items.map(i => ({
+      awardType: i.AwardType || '',
+      project: i.Project || '',
+      du: i.DU || '',
+      approver: i.Approver || '',
+      month: i.Month || '',
+      slotsAllotted: parseInt(i.SlotsAllotted) || 0,
+    }));
+    console.log(`✅ Loaded ${SLOT_DATA.length} slot records from SharePoint`);
+  } catch(e) {
+    console.warn('⚠️ Could not load slots:', e);
+    SLOT_DATA = [];
+  }
+}
+
+function awardIdToName(id) {
+  const map = { AutomationNinja:'Automation Ninja', AIWizard:'The AI Wizard', ClientImpact:'Client Impact Champion', SuperLead:'Super Lead' };
+  return map[id] || id || '';
+}
+
+// Award config
+const AWARDS = {
+  AutomationNinja: {
+    id: 'AutomationNinja', name: 'Automation Ninja', icon: '🤖',
+    color: '#5C3DB7', bgColor: '#EAE6FF',
+    nominator: 'Self',
+    description: 'Masters automation tools with precision, driving efficiency by saving time and reducing errors.',
+    approverType: 'manager',
+    recipientType: 'Individual',
+    sheetName: 'Automation Ninjas',
+    eligibleLevels: null,
+  },
+  AIWizard: {
+    id: 'AIWizard', name: 'The AI Wizard', icon: '✨',
+    color: '#2563EB', bgColor: '#DBEAFE',
+    nominator: 'Self',
+    description: 'True master of Generative AI who turns complex challenges into smart, practical solutions.',
+    approverType: 'manager',
+    recipientType: 'Individual',
+    sheetName: 'AI Wizard',
+    eligibleLevels: null,
+  },
+  ClientImpact: {
+    id: 'ClientImpact', name: 'Client Impact Champion', icon: '🏆',
+    color: '#D97706', bgColor: '#FEF3C7',
+    nominator: 'Peer (ML 6/7/8)',
+    description: 'Recognized for outstanding client impact, building trust and delivering exceptional value.',
+    approverType: 'duleader',
+    recipientType: 'Individual',
+    sheetName: 'Client Impact Champion',
+    eligibleLevels: [6,7,8],
+    nominatorLevels: [6,7,8],
+  },
+  SuperLead: {
+    id: 'SuperLead', name: 'Super Lead', icon: '👑',
+    color: '#059669', bgColor: '#D1FAE5',
+    nominator: 'Team Member',
+    description: 'Recognizes key contributors for coaching, mentoring and enabling high performing teams.',
+    approverType: 'duleader',
+    recipientType: 'TL/AM/M',
+    sheetName: 'SuperLead',
+    eligibleLevels: null,
+  },
+};
+
+// Approvers per project per award type (from Excel)
+const APPROVER_DATA = {
+  AutomationNinja: {
+    'Governance & PMO': { du:'US-CMT-C&M-AT&T-01', approver:'jyothikala.kotha' },
+    'Smoky-Process,Tools & Service Management': { du:'US-CMT-C&M-AT&T-01', approver:'jyothikala.kotha' },
+    'AM-Consumer Sales': { du:'US-CMT-C&M-AT&T-02', approver:'m.bhat' },
+    'AD-Consumer Sales': { du:'US-CMT-C&M-AT&T-02', approver:'krishna.k.pullagura' },
+    'AD - Smoky Digital Services': { du:'US-CMT-C&M-AT&T-02', approver:'asha.subramanyam' },
+    'AM-Smoky Digital Services': { du:'US-CMT-C&M-AT&T-02', approver:'h.tanaya.nayak' },
+    'DSL - Reporting': { du:'US-CMT-C&M-AT&T-03', approver:'s.sayee.rajagopalan' },
+    'Corporate Systems CFM': { du:'US-CMT-C&M-AT&T-05', approver:'s.koyakkan.parambath' },
+    'CS Process, Tools and Compliance': { du:'US-CMT-C&M-AT&T-06', approver:'hema.s.jawagal' },
+    'Smoky SCM AD': { du:'US-CMT-C&M-AT&T-08', approver:'kumaran.veeramani' },
+    'Smoky SCM Core Maintenance': { du:'US-CMT-C&M-AT&T-08', approver:'v.bangramanjeshwar' },
+    'CS - Digital Support': { du:'US-CMT-C&M-AT&T-12', approver:'harjeet.singh.tanda' },
+    'CS - Credits & Collections': { du:'US-CMT-C&M-AT&T-12', approver:'pravin.b.moolya' },
+    'CS-Payments': { du:'US-CMT-C&M-AT&T-13', approver:'sriresh.puliyamkott' },
+    'Captive': { du:'US-CMT-C&M-AT&T-16', approver:'deepak.hinduja' },
+    'AD-Online Sales': { du:'SE-NA-SOCMTAT&T4', approver:'h.tanaya.nayak' },
+    'Commissions - Captive': { du:'US-CMT-C&M-AT&T-15', approver:'krishamohan.mp' },
+    'CIO-Payment Fiserv': { du:'US-CMT-C&M-AT&T-13', approver:'aditya.ratan.kayal' },
+    'Corporate Systems HR Delivery': { du:'US-CMT-C&M-AT&T-06', approver:'hema.s.jawagal' },
+  },
+  AIWizard: {
+    'Governance & PMO': { du:'US-CMT-C&M-AT&T-01', approver:'jyothikala.kotha' },
+    'AD-Consumer Sales': { du:'US-CMT-C&M-AT&T-02', approver:'krishna.k.pullagura' },
+    'DSL - Reporting': { du:'US-CMT-C&M-AT&T-03', approver:'s.sayee.rajagopalan' },
+    'Corporate Systems CFM': { du:'US-CMT-C&M-AT&T-05', approver:'s.koyakkan.parambath' },
+    'Smoky SCM AD': { du:'US-CMT-C&M-AT&T-08', approver:'kumaran.veeramani' },
+    'CS - Credits & Collections': { du:'US-CMT-C&M-AT&T-12', approver:'pravin.b.moolya' },
+    'CS-Payments': { du:'US-CMT-C&M-AT&T-13', approver:'sriresh.puliyamkott' },
+    'Captive': { du:'US-CMT-C&M-AT&T-16', approver:'deepak.hinduja' },
+    'AD-Online Sales': { du:'SE-NA-SOCMTAT&T4', approver:'h.tanaya.nayak' },
+    'Commissions - Captive': { du:'US-CMT-C&M-AT&T-15', approver:'krishamohan.mp' },
+    'CIO-Payment Fiserv': { du:'US-CMT-C&M-AT&T-13', approver:'aditya.ratan.kayal' },
+  },
+  ClientImpact: {
+    'Governance & PMO': { du:'US-CMT-C&M-AT&T-01', approver:'sham.sesham.raja' },
+    'AD-Consumer Sales': { du:'US-CMT-C&M-AT&T-02', approver:'niranjan.narayana' },
+    'DSL - Reporting': { du:'US-CMT-C&M-AT&T-03', approver:'chetan.krishnamurthy' },
+    'Corporate Systems CFM': { du:'US-CMT-C&M-AT&T-05', approver:'sham.sesham.raja' },
+    'CS Process, Tools and Compliance': { du:'US-CMT-C&M-AT&T-06', approver:'sham.sesham.raja' },
+    'Smoky SCM AD': { du:'US-CMT-C&M-AT&T-08', approver:'chetan.krishnamurthy' },
+    'Smoky SCM Core Maintenance': { du:'US-CMT-C&M-AT&T-08', approver:'chetan.krishnamurthy' },
+    'CS - Digital Support': { du:'US-CMT-C&M-AT&T-12', approver:'f.paresh.temghare' },
+    'CS - Credits & Collections': { du:'US-CMT-C&M-AT&T-12', approver:'f.paresh.temghare' },
+    'CS-Payments': { du:'US-CMT-C&M-AT&T-13', approver:'uppala.shravan.kumar' },
+    'Captive': { du:'US-CMT-C&M-AT&T-16', approver:'niranjan.narayana' },
+    'AD-Online Sales': { du:'SE-NA-SOCMTAT&T4', approver:'niranjan.narayana' },
+    'Commissions - Captive': { du:'US-CMT-C&M-AT&T-15', approver:'sham.sesham.raja' },
+  },
+  SuperLead: {
+    'Governance & PMO': { du:'US-CMT-C&M-AT&T-01', approver:'sham.sesham.raja' },
+    'AD-Consumer Sales': { du:'US-CMT-C&M-AT&T-02', approver:'niranjan.narayana' },
+    'DSL - Reporting': { du:'US-CMT-C&M-AT&T-03', approver:'chetan.krishnamurthy' },
+    'Corporate Systems CFM': { du:'US-CMT-C&M-AT&T-05', approver:'sham.sesham.raja' },
+    'CS Process, Tools and Compliance': { du:'US-CMT-C&M-AT&T-06', approver:'sham.sesham.raja' },
+    'Smoky SCM AD': { du:'US-CMT-C&M-AT&T-08', approver:'chetan.krishnamurthy' },
+    'Smoky SCM Core Maintenance': { du:'US-CMT-C&M-AT&T-08', approver:'chetan.krishnamurthy' },
+    'CS - Digital Support': { du:'US-CMT-C&M-AT&T-12', approver:'f.paresh.temghare' },
+    'CS - Credits & Collections': { du:'US-CMT-C&M-AT&T-12', approver:'f.paresh.temghare' },
+    'CS-Payments': { du:'US-CMT-C&M-AT&T-13', approver:'uppala.shravan.kumar' },
+    'Captive': { du:'US-CMT-C&M-AT&T-16', approver:'niranjan.narayana' },
+    'AD-Online Sales': { du:'SE-NA-SOCMTAT&T4', approver:'niranjan.narayana' },
+    'Commissions - Captive': { du:'US-CMT-C&M-AT&T-15', approver:'sham.sesham.raja' },
+  },
+};
+
+// Slot config per project per award (from Excel - slots per month, carry forward)
+// Format: { project, du, months: { Nov:1, Dec:0, Jan:0 ... } }
+const BASE_SLOTS = {
+  AutomationNinja: [
+    { project:'Governance & PMO', du:'US-CMT-C&M-AT&T-01', months:{Nov:1,Dec:0,Jan:0,Feb:0,Mar:0,Apr:1,May:0,Jun:0,Jul:0,Aug:0} },
+    { project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:0,Jun:1,Jul:1,Aug:0} },
+    { project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', months:{Nov:1,Dec:0,Jan:1,Feb:0,Mar:1,Apr:0,May:1,Jun:0,Jul:0,Aug:0} },
+    { project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', months:{Nov:1,Dec:0,Jan:1,Feb:1,Mar:0,Apr:1,May:1,Jun:0,Jul:0,Aug:1} },
+    { project:'Smoky SCM Core Maintenance', du:'US-CMT-C&M-AT&T-08', months:{Nov:1,Dec:0,Jan:1,Feb:0,Mar:1,Apr:0,May:1,Jun:0,Jul:1,Aug:1} },
+    { project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:0,Apr:1,May:0,Jun:1,Jul:0,Aug:1} },
+    { project:'Captive', du:'US-CMT-C&M-AT&T-16', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+  ],
+  AIWizard: [
+    { project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:2,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', months:{Nov:0,Dec:1,Jan:0,Feb:1,Mar:0,Apr:1,May:1,Jun:1,Jul:1,Aug:0} },
+    { project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', months:{Nov:0,Dec:1,Jan:1,Feb:1,Mar:0,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'Smoky SCM Core Maintenance', du:'US-CMT-C&M-AT&T-08', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:0,Aug:1} },
+    { project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'Captive', du:'US-CMT-C&M-AT&T-16', months:{Nov:1,Dec:2,Jan:1,Feb:1,Mar:2,Apr:2,May:1,Jun:1,Jul:2,Aug:1} },
+  ],
+  ClientImpact: [
+    { project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', months:{Nov:1,Dec:1,Jan:1,Feb:2,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', months:{Nov:1,Dec:0,Jan:1,Feb:0,Mar:1,Apr:0,May:1,Jun:0,Jul:1,Aug:1} },
+    { project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', months:{Nov:1,Dec:1,Jan:1,Feb:0,Mar:1,Apr:1,May:0,Jun:1,Jul:1,Aug:1} },
+    { project:'Smoky SCM Core Maintenance', du:'US-CMT-C&M-AT&T-08', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:0,Jul:1,Aug:1} },
+    { project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'Captive', du:'US-CMT-C&M-AT&T-16', months:{Nov:1,Dec:1,Jan:2,Feb:1,Mar:1,Apr:2,May:1,Jun:2,Jul:1,Aug:2} },
+  ],
+  SuperLead: [
+    { project:'AD-Consumer Sales', du:'US-CMT-C&M-AT&T-02', months:{Nov:0,Dec:0,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+    { project:'DSL - Reporting', du:'US-CMT-C&M-AT&T-03', months:{Nov:0,Dec:1,Jan:0,Feb:1,Mar:0,Apr:1,May:0,Jun:1,Jul:0,Aug:0} },
+    { project:'Corporate Systems CFM', du:'US-CMT-C&M-AT&T-05', months:{Nov:0,Dec:1,Jan:0,Feb:1,Mar:0,Apr:1,May:0,Jun:1,Jul:1,Aug:1} },
+    { project:'Smoky SCM Core Maintenance', du:'US-CMT-C&M-AT&T-08', months:{Nov:0,Dec:1,Jan:0,Feb:1,Mar:0,Apr:1,May:1,Jun:1,Jul:0,Aug:1} },
+    { project:'CS-Payments', du:'US-CMT-C&M-AT&T-13', months:{Nov:0,Dec:1,Jan:0,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:0} },
+    { project:'Captive', du:'US-CMT-C&M-AT&T-16', months:{Nov:1,Dec:1,Jan:1,Feb:1,Mar:1,Apr:1,May:1,Jun:1,Jul:1,Aug:1} },
+  ],
+};
+
+const MONTHS = ['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+const CURRENT_MONTH = (() => {
+  const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return m[new Date().getMonth()];
+})();
+
+// ─── ROLES ───────────────────────────────────────────────────────────────────
+function isAdmin() { return userIsAdmin; }
+function isApprover() { return userIsApprover; }
+function getApproverUsername() { return currentUser ? (currentUser.id || '') : ''; }
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+function showLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+// ─── AUTO-DETECT USER via SharePoint currentuser API ─────────────────────────
+async function detectAndLoginUser() {
+  try {
+    // Try SharePoint SSO first (works when hosted on SharePoint)
+    const spUser = await spGetCurrentUser();
+    const spEmail = (spUser.Email || '').toLowerCase();
+    const spName = spUser.Title || '';
+    let emp = EMPLOYEES.find(e => e.email.toLowerCase() === spEmail);
+    if (!emp) {
+      emp = { id: spEmail.split('@')[0], name: spName, email: spEmail, level: 6, project: '', du: '', contact: '', supervisor: '' };
+    }
+    userIsAdmin = spEmail === SP.adminEmail.toLowerCase();
+    userIsApprover = !userIsAdmin && await spIsUserInGroup('Eureka Approvers');
+    currentUser = emp;
+    document.getElementById('loginEmail').value = emp.email;
+    document.getElementById('loginName').value = formatFullName(emp.name);
+    closeModal('loginModal');
+    renderLoggedIn();
+    showToast(`Welcome, ${formatFullName(emp.name)}!`, 'success');
+  } catch(e) {
+    // SharePoint SSO not available (GitHub Pages or local file)
+    // Show clean login screen
+    const notLoggedIn = document.getElementById('notLoggedIn');
+    if (notLoggedIn) {
+      notLoggedIn.innerHTML = `
+        <div style="text-align:center;padding:2rem 1rem;max-width:480px;margin:0 auto;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
+          <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;">Welcome to Eureka Awards</h2>
+          <p style="color:var(--text-light);font-size:0.875rem;margin-bottom:1.5rem;">Sign in with your Accenture Enterprise ID to continue</p>
+          <div style="background:white;border-radius:12px;padding:1.5rem;border:1.5px solid var(--gray-border);text-align:left;max-width:360px;margin:0 auto;">
+            <div class="form-group">
+              <label style="font-size:0.82rem;font-weight:500;display:block;margin-bottom:6px;">Enterprise ID <span style="color:red;">*</span></label>
+              <input class="form-control" id="quickLoginId" type="text" placeholder="e.g. atul.baliram.dhande" 
+                style="width:100%;padding:9px 12px;border:1.5px solid var(--gray-border);border-radius:8px;font-size:0.875rem;"
+                oninput="previewQuickLogin(this.value)"
+                onkeydown="if(event.key==='Enter')quickLogin()" />
+              <div id="quickLoginPreview" style="font-size:0.75rem;margin-top:4px;min-height:18px;"></div>
+            </div>
+            <button class="btn btn-primary" onclick="quickLogin()" style="width:100%;margin-top:0.5rem;">
+              Sign in →
+            </button>
+          </div>
+          <p style="font-size:0.72rem;color:var(--text-light);margin-top:1rem;">Your data is stored securely in SharePoint</p>
+        </div>`;
+    }
+  }
+}
+
+function previewQuickLogin(val) {
+  const preview = document.getElementById('quickLoginPreview');
+  if (!val.trim()) { preview.textContent = ''; return; }
+  const v = val.trim().toLowerCase();
+  const emp = EMPLOYEES.find(e => e.id.toLowerCase() === v || e.email.toLowerCase().startsWith(v));
+  if (emp) {
+    preview.textContent = `✓ ${formatFullName(emp.name)} — ${emp.project}`;
+    preview.style.color = 'var(--green)';
+  } else {
+    preview.textContent = 'Keep typing your Enterprise ID...';
+    preview.style.color = 'var(--text-light)';
+  }
+}
+
+async function quickLogin() {
+  const val = (document.getElementById('quickLoginId')?.value || '').trim().toLowerCase();
+  if (!val) { showToast('Please enter your Enterprise ID', 'error'); return; }
+  let emp = EMPLOYEES.find(e => e.id.toLowerCase() === val || e.email.toLowerCase().startsWith(val));
+  if (!emp) { showToast('Enterprise ID not found. Try your full email prefix e.g. john.doe', 'error'); return; }
+  currentUser = emp;
+  userIsAdmin = emp.email.toLowerCase() === SP.adminEmail.toLowerCase();
+  // Check approver group
+  try { userIsApprover = !userIsAdmin && await spIsUserInGroup('Eureka Approvers'); }
+  catch(e) {
+    // Fallback: check by email match in approver data
+    const approverEmails = new Set(Object.values({...APPROVER_DATA.AutomationNinja,...APPROVER_DATA.AIWizard,...APPROVER_DATA.ClientImpact,...APPROVER_DATA.SuperLead}).map(d => d.approver + '@accenture.com'));
+    userIsApprover = !userIsAdmin && approverEmails.has(emp.email.toLowerCase());
+  }
+  renderLoggedIn();
+  showToast(`Welcome, ${formatFullName(emp.name)}!`, 'success');
+}
+
+function previewOverride(val) {
+  const preview = document.getElementById('overridePreview');
+  if (!val.trim()) { preview.textContent = ''; return; }
+  const emp = EMPLOYEES.find(e => e.id.toLowerCase() === val.trim().toLowerCase() || e.email.toLowerCase().startsWith(val.trim().toLowerCase()));
+  if (emp) {
+    preview.textContent = `✓ Found: ${formatFullName(emp.name)}`;
+    preview.style.color = 'var(--green)';
+    document.getElementById('loginEmail').value = emp.email;
+    document.getElementById('loginName').value = formatFullName(emp.name);
+  } else {
+    preview.textContent = '✗ Enterprise ID not found in directory';
+    preview.style.color = 'var(--red)';
+  }
+}
+
+function formatFullName(name) {
+  // Handles "Last, First" SharePoint format → "First Last"
+  if (!name) return name;
+  return name.includes(',') ? name.split(',').reverse().map(s => s.trim()).join(' ') : name;
+}
+
+async function doLogin() {
+  const emailVal = document.getElementById('loginEmail').value.trim().toLowerCase();
+  let emp = EMPLOYEES.find(e => e.email.toLowerCase() === emailVal);
+  if (!emp) {
+    const overrideVal = document.getElementById('loginOverride').value.trim().toLowerCase();
+    emp = EMPLOYEES.find(e => e.id.toLowerCase() === overrideVal);
+  }
+  if (!emp) { showToast('User not found in directory. Check your Enterprise ID.', 'error'); return; }
+  currentUser = emp;
+  userIsAdmin = emp.email.toLowerCase() === SP.adminEmail.toLowerCase();
+  userIsApprover = !userIsAdmin && await spIsUserInGroup('Eureka Approvers');
+  closeModal('loginModal');
+  renderLoggedIn();
+  showToast(`Welcome, ${formatFullName(emp.name)}!`, 'success');
+}
+
+function renderLoggedIn() {
+  if (!currentUser) return;
+  const fullName = formatFullName(currentUser.name);
+  const initials = fullName.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase();
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userEmail').textContent = fullName;
+  document.getElementById('heroName').textContent = fullName + '!';
+  document.getElementById('notLoggedIn').style.display = 'none';
+  document.getElementById('loggedInContent').style.display = 'block';
+  renderAwardCards();
+  renderToolCards();
+}
+
+// ─── AWARD CARDS ──────────────────────────────────────────────────────────────
+function renderAwardCards() {
+  const selfGrid = document.getElementById('selfNomGrid');
+  const teamGrid = document.getElementById('teamNomGrid');
+  selfGrid.innerHTML = '';
+  teamGrid.innerHTML = '';
+  Object.values(AWARDS).forEach(award => {
+    const canNominate = canUserNominate(award);
+    const card = document.createElement('div');
+    card.className = 'award-card';
+    card.innerHTML = `
+      <div class="award-icon" style="background:${award.bgColor};">${award.icon}</div>
+      <div class="award-badge">MONTHLY</div>
+      <h3>${award.name}</h3>
+      <p>${award.description}</p>
+      <div class="award-meta">
+        <div class="meta-row"><span>Award recipient:</span> ${award.recipientType}</div>
+        <div class="meta-row"><span>Nominator:</span> ${award.nominator}</div>
+      </div>
+      ${canNominate ? `<button class="btn btn-primary btn-sm" style="margin-top:0.75rem;width:100%;" onclick="openNominateModal('${award.id}')">Nominate</button>` : ''}
+    `;
+    if (award.nominator === 'Self') selfGrid.appendChild(card);
+    else teamGrid.appendChild(card);
+  });
+}
+
+function canUserNominate(award) {
+  if (!currentUser) return false;
+  if (isAdmin()) return true;
+  if (award.id === 'AutomationNinja' || award.id === 'AIWizard') return true;
+  if (award.id === 'ClientImpact') return [6,7,8].includes(currentUser.level);
+  if (award.id === 'SuperLead') return true;
+  return false;
+}
+
+// ─── TOOL CARDS ───────────────────────────────────────────────────────────────
+function renderToolCards() {
+  const adminSection = document.getElementById('adminToolsSection');
+  const approverSection = document.getElementById('approverToolsSection');
+  document.getElementById('adminToolCards').innerHTML = '';
+  document.getElementById('approverToolCards').innerHTML = '';
+
+  if (isAdmin()) {
+    adminSection.style.display = 'block';
+    const adminTools = [
+      { icon:'🔍', label:'Approve nominations', desc:'Review and approve pending nominations', action:"showPage('approvePage'); renderApproveTable();" },
+      { icon:'🏅', label:'Awardee list', desc:'View all award winners and achievements', action:"showPage('awardeePage'); renderAwardeeTable();" },
+      { icon:'📊', label:'Analytics', desc:'View all nomination data and reports', action:"showPage('analyticsPage'); renderAnalytics();" },
+      { icon:'📅', label:'Slot management', desc:'View available slots per project per month', action:"showPage('slotsPage'); renderSlots();" },
+    ];
+    document.getElementById('adminToolCards').innerHTML = adminTools.map(t =>
+      `<div class="tool-card" onclick="${t.action}">
+        <div class="tool-card-icon" style="background:var(--purple-light);">${t.icon}</div>
+        <div><h4>${t.label}</h4><p>${t.desc}</p></div>
+      </div>`).join('');
+  } else if (isApprover()) {
+    approverSection.style.display = 'block';
+    const approverTools = [
+      { icon:'🔍', label:'Approve nominations', desc:'Review nominations assigned to you', action:"showPage('approvePage'); renderApproveTable();" },
+      { icon:'🏅', label:'Awardee list', desc:'View award winners', action:"showPage('awardeePage'); renderAwardeeTable();" },
+    ];
+    document.getElementById('approverToolCards').innerHTML = approverTools.map(t =>
+      `<div class="tool-card" onclick="${t.action}">
+        <div class="tool-card-icon" style="background:var(--purple-light);">${t.icon}</div>
+        <div><h4>${t.label}</h4><p>${t.desc}</p></div>
+      </div>`).join('');
+    approverSection.style.display = 'block';
+  }
+}
+
+// ─── NOMINATION MODAL ─────────────────────────────────────────────────────────
+
+// Derive unique DU list from APPROVER_DATA for current award
+function getDUsForAward(awardId) {
+  const data = APPROVER_DATA[awardId] || {};
+  const duSet = new Set(Object.values(data).map(d => d.du));
+  return [...duSet].sort();
+}
+
+// Get projects for a given DU and award
+function getProjectsForDU(awardId, du) {
+  const data = APPROVER_DATA[awardId] || {};
+  return Object.entries(data).filter(([,v]) => v.du === du).map(([proj]) => proj).sort();
+}
+
+function openNominateModal(awardId) {
+  if (!currentUser) { showLoginModal(); return; }
+  currentAward = AWARDS[awardId];
+  const isSelf = currentAward.nominator === 'Self';
+
+  // Reset
+  document.getElementById('nominateAlertBox').innerHTML = '';
+  document.getElementById('slotWarning').style.display = 'none';
+  document.getElementById('nominationJustification').value = '';
+  
+  document.getElementById('lookupStatus').textContent = '';
+
+  // Title
+  document.getElementById('nominateModalTitle').textContent = `Nominate for ${currentAward.name}`;
+
+  // Static fields
+  document.getElementById('fieldAwardType').value = currentAward.name;
+  document.getElementById('fieldAwardCycle').value = `FY26-${CURRENT_MONTH}`;
+
+  // Self fields: show nominator info
+  document.getElementById('fieldYourId').value = currentUser.id;
+  document.getElementById('fieldYourName').value = currentUser.name;
+
+  // For self-nom: hide nominee row; for peer/team: show it and clear it
+  const nomineeRow = document.getElementById('nomineeRowGroup');
+  if (isSelf) {
+    nomineeRow.style.display = 'none';
+    document.getElementById('nomineeName').value = '';
+    document.getElementById('nomineeEmail').value = '';
+  } else {
+    nomineeRow.style.display = 'block';
+    document.getElementById('nomineeEmail').value = '';
+    document.getElementById('nomineeName').value = '';
+  }
+
+  // Label tweak for team/peer
+  document.getElementById('labelYourId').innerHTML = isSelf ? 'Your ID <span class="req">*</span>' : 'Nominator ID';
+  document.getElementById('labelYourName').textContent = isSelf ? 'Your name' : 'Nominator name';
+  document.getElementById('labelApprover').textContent = currentAward.approverType === 'manager' ? 'Manager (Approver)' : 'DU Lead (Approver)';
+
+  // Populate DU dropdown
+  const duSelect = document.getElementById('fieldSelectDU');
+  const dus = getDUsForAward(awardId);
+
+  // For self-nom: pre-select user's DU if possible, else show all
+  const userDU = currentUser.du;
+  const matchedDU = dus.includes(userDU) ? userDU : '';
+
+  duSelect.innerHTML = '<option value="">— Select DU —</option>' +
+    dus.map(du => `<option value="${du}"${du === matchedDU ? ' selected' : ''}>${du}</option>`).join('');
+
+  // Populate project dropdown based on selected DU
+  populateProjectDropdown(matchedDU);
+
+  // If self-nom, also pre-select project matching user's project
+  if (isSelf && matchedDU) {
+    const projSelect = document.getElementById('fieldProject');
+    const userProject = currentUser.project;
+    for (let opt of projSelect.options) {
+      if (opt.value === userProject) { opt.selected = true; break; }
+    }
+    onProjectChange();
+  }
+
+  document.getElementById('nominateModal').classList.add('active');
+}
+
+function populateProjectDropdown(du) {
+  const projSelect = document.getElementById('fieldProject');
+  if (!du) {
+    projSelect.innerHTML = '<option value="">— Select DU first —</option>';
+    document.getElementById('fieldApprover').innerHTML = '<option value="">— Auto-populated from DU —</option>';
+    
+    return;
+  }
+  const projects = getProjectsForDU(currentAward.id, du);
+  projSelect.innerHTML = '<option value="">— Select project —</option>' +
+    projects.map(p => `<option value="${p}">${p}</option>`).join('');
+  // Reset approver until project is chosen
+  document.getElementById('fieldApprover').innerHTML = '<option value="">— Select project first —</option>';
+}
+
+function onDUChange() {
+  const du = document.getElementById('fieldSelectDU').value;
+  populateProjectDropdown(du);
+  document.getElementById('slotWarning').style.display = 'none';
+  // If nominee lookup already ran, re-check level
+  if (currentAward.nominator !== 'Self') {
+    
+  }
+}
+
+function onProjectChange() {
+  const project = document.getElementById('fieldProject').value;
+  if (!project) {
+    document.getElementById('fieldApprover').innerHTML = '<option value="">— Select project first —</option>';
+    document.getElementById('slotWarning').style.display = 'none';
+    return;
+  }
+  // Set approver
+  const approverData = APPROVER_DATA[currentAward.id] || {};
+  const projData = approverData[project];
+  const approverSelect = document.getElementById('fieldApprover');
+  if (projData) {
+    approverSelect.innerHTML = `<option value="${projData.approver}">${projData.approver}@accenture.com</option>`;
+  } else {
+    approverSelect.innerHTML = '<option value="">Not configured</option>';
+  }
+  // For self-nom, auto-set level from user
+  if (currentAward.nominator === 'Self') {
+    
+  }
+  // Check slot
+  const du = document.getElementById('fieldSelectDU').value;
+  checkSlotAvailability(project, du);
+}
+
+let lookupTimeout = null;
+function lookupNominee() {
+  clearTimeout(lookupTimeout);
+  const email = document.getElementById('nomineeEmail').value.trim().toLowerCase();
+  if (!email) { document.getElementById('nomineeName').value = '';  document.getElementById('lookupStatus').textContent = ''; return; }
+  lookupTimeout = setTimeout(() => {
+    const emp = EMPLOYEES.find(e => e.email.toLowerCase() === email);
+    if (emp) {
+      document.getElementById('nomineeName').value = emp.name;
+      
+      // Pre-select their DU/project in dropdowns
+      const duSelect = document.getElementById('fieldSelectDU');
+      const matchedDU = [...duSelect.options].find(o => o.value === emp.du);
+      if (matchedDU) {
+        duSelect.value = emp.du;
+        populateProjectDropdown(emp.du);
+        setTimeout(() => {
+          const projSelect = document.getElementById('fieldProject');
+          for (let opt of projSelect.options) {
+            if (opt.value === emp.project) { opt.selected = true; break; }
+          }
+          onProjectChange();
+        }, 50);
+      }
+      document.getElementById('lookupStatus').textContent = '✓ Employee found — DU & project auto-selected';
+      document.getElementById('lookupStatus').style.color = 'var(--green)';
+    } else {
+      document.getElementById('nomineeName').value = '';
+      
+      document.getElementById('lookupStatus').textContent = '✗ Employee not found in directory';
+      document.getElementById('lookupStatus').style.color = 'var(--red)';
+    }
+  }, 400);
+}
+
+function checkSlotAvailability(project, du) {
+  const warn = document.getElementById('slotWarning');
+  // Find slot records for this award + project from SharePoint AwardSlots data
+  const slotRows = SLOT_DATA.filter(r => r.awardType === currentAward.id && r.project === project);
+  const currentSlotRow = slotRows.find(r => r.month === CURRENT_MONTH);
+  const monthSlot = currentSlotRow ? currentSlotRow.slotsAllotted : 0;
+  const used = nominations.filter(n => n.award === currentAward.id && n.project === project && n.month.includes(CURRENT_MONTH) && n.status === 'Approve').length;
+  const carryOver = computeCarryOver(currentAward.id, project);
+  const totalAvail = monthSlot + carryOver - used;
+  if (monthSlot === 0 && slotRows.length === 0) { warn.style.display = 'none'; return; }
+  warn.style.display = 'flex';
+  if (totalAvail <= 0) {
+    warn.className = 'alert alert-warning';
+    warn.textContent = `⚠️ No slots available for ${project} in ${CURRENT_MONTH}. This nomination will be submitted but may be rejected.`;
+  } else {
+    warn.className = 'alert alert-info';
+    warn.textContent = `ℹ️ ${totalAvail} slot(s) available for ${project} in ${CURRENT_MONTH} (including carry-over from previous months).`;
+  }
+}
+
+function computeCarryOver(awardId, project) {
+  let carryOver = 0;
+  const monthsBefore = MONTHS.slice(0, MONTHS.indexOf(CURRENT_MONTH));
+  monthsBefore.forEach(m => {
+    const slotRow = SLOT_DATA.find(r => r.awardType === awardId && r.project === project && r.month === m);
+    const slotInMonth = slotRow ? slotRow.slotsAllotted : 0;
+    const usedInMonth = nominations.filter(n => n.award === awardId && n.project === project && n.month.toLowerCase().includes(m.toLowerCase()) && n.status === 'Approve').length;
+    carryOver += Math.max(0, slotInMonth - usedInMonth);
+  });
+  return carryOver;
+}
+
+function submitNomination() {
+  const isSelf = currentAward.nominator === 'Self';
+  const justification = document.getElementById('nominationJustification').value.trim();
+  const selectedDU = document.getElementById('fieldSelectDU').value;
+  const selectedProject = document.getElementById('fieldProject').value;
+  const approverVal = document.getElementById('fieldApprover').value;
+
+  // Determine nominee
+  let nomineeEmp;
+  if (isSelf) {
+    nomineeEmp = currentUser;
+  } else {
+    const nomineeEmail = document.getElementById('nomineeEmail').value.trim().toLowerCase();
+    nomineeEmp = EMPLOYEES.find(e => e.email.toLowerCase() === nomineeEmail);
+    if (!nomineeEmp) { showToast('Please enter a valid nominee email.', 'error'); return; }
+  }
+
+  if (!selectedDU) { showToast('Please select a DU.', 'error'); return; }
+  if (!selectedProject) { showToast('Please select a project.', 'error'); return; }
+  if (!justification) { showToast('Please provide a citation / justification.', 'error'); return; }
+
+  // Eligibility check for Client Impact Champion
+  if (currentAward.id === 'ClientImpact' && currentAward.nominatorLevels) {
+    if (!currentAward.nominatorLevels.includes(currentUser.level)) {
+      document.getElementById('nominateAlertBox').innerHTML = `<div class="alert alert-error">Only Management Level 6, 7, or 8 can nominate for Client Impact Champion.</div>`;
+      return;
+    }
+  }
+
+  const approver = approverVal || 'admin';
+
+  const nom = {
+    Nominee: nomineeEmp.id,
+    NomineeName: nomineeEmp.name,
+    Award_x005f_Type: currentAward.id,
+    Approver: approver,
+    Description: justification,
+    Status: 'Nominated',
+    Month: `FY26-${CURRENT_MONTH}`,
+    DU: selectedDU || nomineeEmp.du,
+    Project: selectedProject || nomineeEmp.project,
+    NominatedBy: currentUser.id,
+    Rejection_x005f_Reason: '',
+    Nomination_x005f_Type: currentAward.nominator,
+  };
+
+  try {
+    const btn = document.querySelector('#nominateModal .btn-primary');
+    btn.textContent = 'Submitting...'; btn.disabled = true;
+    const result = await spPost(SP.nominationsList, nom);
+    // Add to local array so UI updates immediately without a page reload
+    nominations.push({
+      id: result.d.ID,
+      nominee: nom.Nominee,
+      nomineeName: nom.NomineeName,
+      award: nom.Award_x005f_Type,
+      awardName: currentAward.name,
+      approver: nom.Approver,
+      description: nom.Description,
+      status: 'Nominated',
+      month: nom.Month,
+      du: nom.DU,
+      project: nom.Project,
+      nominatedBy: nom.NominatedBy,
+      createdDate: new Date().toISOString().slice(0,10),
+      rejectionReason: '',
+    });
+    closeModal('nominateModal');
+    showToast(`✅ Nomination submitted for ${nomineeEmp.name}! Saved to SharePoint.`, 'success');
+  } catch(e) {
+    console.error('Nomination save failed:', e);
+    showToast('❌ Failed to save nomination. Please try again.', 'error');
+    const btn = document.querySelector('#nominateModal .btn-primary');
+    if(btn){ btn.textContent = 'Submit nomination'; btn.disabled = false; }
+  }
+
+// ─── PAGES ────────────────────────────────────────────────────────────────────
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+function goHome() { showPage('homePage'); }
+
+// ─── APPROVE TABLE ────────────────────────────────────────────────────────────
+let approveFilter = '';
+let approveStatusFilter = '';
+let currentApproveAward = '';
+
+function renderApproveTable() {
+  const isAdm = isAdmin();
+  const approverName = getApproverUsername();
+  // Show tab bar for awards
+  const tabBar = document.getElementById('approveTabBar');
+  const awardTabs = [{ id:'', label:'All awards' }, ...Object.values(AWARDS).map(a => ({ id: a.id, label: a.name }))];
+  tabBar.innerHTML = awardTabs.map(t => `<button class="tab${currentApproveAward===t.id?' active':''}" onclick="currentApproveAward='${t.id}';renderApproveTable();">${t.label}</button>`).join('');
+  buildApproveTable();
+}
+
+function buildApproveTable() {
+  const isAdm = isAdmin();
+  const approverName = getApproverUsername();
+  let rows = nominations.filter(n => {
+    if (!isAdm && n.approver !== approverName) return false;
+    if (currentApproveAward && n.award !== currentApproveAward) return false;
+    if (approveStatusFilter && n.status !== approveStatusFilter) return false;
+    if (approveFilter) {
+      const q = approveFilter.toLowerCase();
+      return n.nomineeName.toLowerCase().includes(q) || n.du.toLowerCase().includes(q) || n.project.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  if (rows.length === 0) {
+    document.getElementById('approveTableBody').innerHTML = `<div class="empty-state"><div class="icon">📋</div><h3>No nominations</h3><p>No nominations match your current filters.</p></div>`;
+    return;
+  }
+
+  document.getElementById('approveTableBody').innerHTML = `
+    <table>
+      <thead><tr>
+        <th>ID</th><th>Nominee</th><th>Award</th><th>Project / DU</th><th>Nominated by</th><th>Date</th><th>Status</th><th>Action</th>
+      </tr></thead>
+      <tbody>${rows.map(n => `
+        <tr>
+          <td style="color:var(--text-light);">#${n.id}</td>
+          <td><strong>${n.nomineeName}</strong></td>
+          <td style="font-size:0.78rem;">${n.awardName}</td>
+          <td style="font-size:0.75rem;">${n.project}<br><span style="color:var(--text-light);">${n.du}</span></td>
+          <td style="font-size:0.78rem;">${n.nominatedBy}</td>
+          <td style="font-size:0.75rem;color:var(--text-light);">${n.createdDate}</td>
+          <td><span class="badge badge-${n.status==='Approve'?'approved':n.status==='Reject'?'rejected':'pending'}">${n.status==='Approve'?'Approved':n.status==='Reject'?'Rejected':'Pending'}</span></td>
+          <td><button class="btn btn-secondary btn-sm" onclick="openApprovalModal(${n.id})">Review</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function filterApproveTable(val) { approveFilter = val; buildApproveTable(); }
+function filterApproveByStatus(val) { approveStatusFilter = val; buildApproveTable(); }
+
+function openApprovalModal(nomId) {
+  const nom = nominations.find(n => n.id === nomId);
+  if (!nom) return;
+  document.getElementById('approvalModalTitle').textContent = `Review: ${nom.awardName}`;
+  document.getElementById('approvalModal').classList.add('active');
+  document.getElementById('approvalModalBody').innerHTML = `
+    <div style="margin-bottom:1rem;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--purple);">${nom.nomineeName.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+        <div><div style="font-weight:600;">${nom.nomineeName}</div><div style="font-size:0.78rem;color:var(--text-light);">${nom.du} · ${nom.project}</div></div>
+        <div style="margin-left:auto;"><span class="badge badge-${nom.status==='Approve'?'approved':nom.status==='Reject'?'rejected':'pending'}">${nom.status}</span></div>
+      </div>
+      <div style="background:var(--gray-light);padding:0.75rem;border-radius:8px;font-size:0.82rem;line-height:1.6;margin-bottom:1rem;">${nom.description}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.78rem;margin-bottom:1rem;">
+        <div><span style="color:var(--text-light);">Award:</span> ${nom.awardName}</div>
+        <div><span style="color:var(--text-light);">Month:</span> ${nom.month}</div>
+        <div><span style="color:var(--text-light);">Nominated by:</span> ${nom.nominatedBy}</div>
+        <div><span style="color:var(--text-light);">Date:</span> ${nom.createdDate}</div>
+      </div>
+      ${nom.rejectionReason ? `<div class="alert alert-warning">Rejection reason: ${nom.rejectionReason}</div>` : ''}
+    </div>
+    ${nom.status === 'Nominated' ? `
+    <div id="approvalReasonGroup" style="display:none;">
+      <div class="form-group"><label>Rejection reason</label><input class="form-control" id="rejectionReasonInput" placeholder="Reason for rejection..." /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('approvalModal')">Close</button>
+      <button class="btn btn-danger" onclick="document.getElementById('approvalReasonGroup').style.display='block';" id="showRejectBtn">Reject</button>
+      <button class="btn btn-danger" onclick="decideNom(${nom.id},'Reject')" id="confirmRejectBtn" style="display:none;">Confirm reject</button>
+      <button class="btn btn-success" onclick="decideNom(${nom.id},'Approve')">Approve ✓</button>
+    </div>
+    <script>
+      document.getElementById('showRejectBtn').onclick = function(){
+        document.getElementById('approvalReasonGroup').style.display='block';
+        this.style.display='none';
+        document.getElementById('confirmRejectBtn').style.display='inline-flex';
+      };
+    <\/script>` : `<div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('approvalModal')">Close</button></div>`}
+  `;
+}
+
+async function decideNom(nomId, decision) {
+  const nom = nominations.find(n => n.id === nomId);
+  if (!nom) return;
+  const reason = document.getElementById('rejectionReasonInput') ? document.getElementById('rejectionReasonInput').value : '';
+  try {
+    await spPatch(SP.nominationsList, nomId, {
+      Status: decision,
+      Rejection_x005f_Reason: decision === 'Reject' ? (reason || 'Rejected by approver') : 'N/A'
+    });
+    // Update local copy
+    nom.status = decision;
+    nom.rejectionReason = decision === 'Reject' ? (reason || 'Rejected by approver') : 'N/A';
+    closeModal('approvalModal');
+    renderApproveTable();
+    showToast(`✅ Nomination ${decision === 'Approve' ? 'approved' : 'rejected'} — saved to SharePoint.`, decision === 'Approve' ? 'success' : 'error');
+  } catch(e) {
+    console.error('Update failed:', e);
+    showToast('❌ Could not save decision. Please try again.', 'error');
+  }
+}
+
+// ─── AWARDEE TABLE ────────────────────────────────────────────────────────────
+let awardeeFilter = '';
+let awardeeAwardFilter = '';
+
+function renderAwardeeTable() {
+  const approved = nominations.filter(n => n.status === 'Approve');
+  // Stats
+  const statsEl = document.getElementById('awardeeStats');
+  statsEl.innerHTML = Object.values(AWARDS).map(a => {
+    const cnt = approved.filter(n => n.award === a.id).length;
+    return `<div class="stat-card"><div class="stat-val" style="color:${a.color};">${cnt}</div><div class="stat-lbl">${a.name}</div></div>`;
+  }).join('');
+  buildAwardeeTable();
+}
+
+function buildAwardeeTable() {
+  const isAdm = isAdmin();
+  const approverName = getApproverUsername();
+  let rows = nominations.filter(n => {
+    if (n.status !== 'Approve') return false;
+    if (!isAdm && n.approver !== approverName) return false;
+    if (awardeeAwardFilter && n.award !== awardeeAwardFilter) return false;
+    if (awardeeFilter) {
+      const q = awardeeFilter.toLowerCase();
+      return n.nomineeName.toLowerCase().includes(q) || n.du.toLowerCase().includes(q) || n.project.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  if (rows.length === 0) {
+    document.getElementById('awardeeTableBody').innerHTML = `<div class="empty-state"><div class="icon">🏅</div><h3>No awardees yet</h3><p>Approved nominations will appear here.</p></div>`;
+    return;
+  }
+
+  document.getElementById('awardeeTableBody').innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Awardee</th><th>Award</th><th>Project / DU</th><th>Month</th><th>Approved</th>
+      </tr></thead>
+      <tbody>${rows.map(n => {
+        const awd = AWARDS[n.award];
+        return `<tr>
+          <td><div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:32px;height:32px;border-radius:50%;background:${awd?.bgColor||'var(--purple-light)'};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:${awd?.color||'var(--purple)'};">${n.nomineeName.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+            <div><div style="font-weight:500;font-size:0.85rem;">${n.nomineeName}</div></div>
+          </div></td>
+          <td><span style="font-size:0.78rem;">${n.awardName}</span></td>
+          <td style="font-size:0.75rem;">${n.project}<br><span style="color:var(--text-light);">${n.du}</span></td>
+          <td style="font-size:0.78rem;">${n.month}</td>
+          <td><span class="badge badge-approved">Awarded</span></td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table>`;
+}
+
+function filterAwardeeTable(val) { awardeeFilter = val; buildAwardeeTable(); }
+function filterAwardeeByAward(val) { awardeeAwardFilter = val; buildAwardeeTable(); }
+
+// ─── ANALYTICS ────────────────────────────────────────────────────────────────
+function renderAnalytics() {
+  if (!isAdmin()) { goHome(); return; }
+  const statsEl = document.getElementById('analyticsStats');
+  const total = nominations.length;
+  const pending = nominations.filter(n=>n.status==='Nominated').length;
+  const approved = nominations.filter(n=>n.status==='Approve').length;
+  const rejected = nominations.filter(n=>n.status==='Reject').length;
+  statsEl.innerHTML = [
+    { val: total, label: 'Total nominations', color: 'var(--purple)' },
+    { val: pending, label: 'Pending review', color: 'var(--amber)' },
+    { val: approved, label: 'Approved', color: 'var(--green)' },
+    { val: rejected, label: 'Rejected', color: 'var(--red)' },
+  ].map(s => `<div class="stat-card"><div class="stat-val" style="color:${s.color};">${s.val}</div><div class="stat-lbl">${s.label}</div></div>`).join('');
+
+  // By award
+  const byAward = document.getElementById('byAwardChart');
+  byAward.innerHTML = `<table><thead><tr><th>Award</th><th>Submitted</th><th>Approved</th><th>Rejected</th></tr></thead><tbody>` +
+    Object.values(AWARDS).map(a => {
+      const sub = nominations.filter(n=>n.award===a.id).length;
+      const app = nominations.filter(n=>n.award===a.id&&n.status==='Approve').length;
+      const rej = nominations.filter(n=>n.award===a.id&&n.status==='Reject').length;
+      return `<tr><td style="font-size:0.8rem;">${a.icon} ${a.name}</td><td style="text-align:center;">${sub}</td><td style="text-align:center;color:var(--green);">${app}</td><td style="text-align:center;color:var(--red);">${rej}</td></tr>`;
+    }).join('') + `</tbody></table>`;
+
+  // By DU
+  const duMap = {};
+  nominations.forEach(n => { duMap[n.du] = (duMap[n.du]||0)+1; });
+  const byDU = document.getElementById('byDUChart');
+  byDU.innerHTML = `<table><thead><tr><th>DU</th><th>Nominations</th></tr></thead><tbody>` +
+    Object.entries(duMap).sort((a,b)=>b[1]-a[1]).map(([du,cnt]) =>
+      `<tr><td style="font-size:0.75rem;">${du}</td><td style="text-align:center;">${cnt}</td></tr>`
+    ).join('') + `</tbody></table>`;
+
+  // All nominations table
+  document.getElementById('allNomTableBody').innerHTML = `
+    <table>
+      <thead><tr><th>ID</th><th>Nominee</th><th>Award</th><th>Project</th><th>DU</th><th>Month</th><th>Status</th><th>Nominated by</th><th>Date</th></tr></thead>
+      <tbody>${nominations.map(n => `
+        <tr>
+          <td>#${n.id}</td>
+          <td style="font-weight:500;">${n.nomineeName}</td>
+          <td style="font-size:0.75rem;">${n.awardName}</td>
+          <td style="font-size:0.75rem;">${n.project}</td>
+          <td style="font-size:0.72rem;color:var(--text-light);">${n.du}</td>
+          <td style="font-size:0.75rem;">${n.month}</td>
+          <td><span class="badge badge-${n.status==='Approve'?'approved':n.status==='Reject'?'rejected':'pending'}">${n.status==='Approve'?'Approved':n.status==='Reject'?'Rejected':'Pending'}</span></td>
+          <td style="font-size:0.75rem;">${n.nominatedBy}</td>
+          <td style="font-size:0.72rem;color:var(--text-light);">${n.createdDate}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function exportCSV() {
+  const headers = ['ID','Nominee','Award','Project','DU','Month','Status','NominatedBy','Date','Description','RejectionReason'];
+  const rows = nominations.map(n => [n.id,`"${n.nomineeName}"`,n.awardName,`"${n.project}"`,n.du,n.month,n.status,n.nominatedBy,n.createdDate,`"${n.description.replace(/"/g,'""')}"`,`"${n.rejectionReason}"`]);
+  const csv = [headers.join(','), ...rows.map(r=>r.join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'eureka_nominations.csv';
+  a.click();
+}
+
+// ─── SLOTS ────────────────────────────────────────────────────────────────────
+let currentSlotAward = 'AutomationNinja';
+function renderSlots() {
+  if (!isAdmin()) { goHome(); return; }
+  const tabBar = document.getElementById('slotTabBar');
+  tabBar.innerHTML = Object.values(AWARDS).map(a =>
+    `<button class="tab${currentSlotAward===a.id?' active':''}" onclick="currentSlotAward='${a.id}';renderSlotTable();">${a.name}</button>`
+  ).join('');
+  renderSlotTable();
+}
+
+function renderSlotTable() {
+  // Build slot rows from real SLOT_DATA for current award
+  const awardSlots = SLOT_DATA.filter(r => r.awardType === currentSlotAward);
+  const projects = [...new Set(awardSlots.map(r => r.project))];
+  if (!projects.length) {
+    document.getElementById('slotTableBody').innerHTML = `<div class="empty-state"><div class="icon">📋</div><h3>No slot data in AwardSlots list for this award</h3><p>Add rows to your AwardSlots SharePoint list.</p></div>`;
+    return;
+  }
+  document.getElementById('slotTableBody').innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Project</th><th>DU</th>
+          ${MONTHS.map(m=>`<th style="text-align:center;${m===CURRENT_MONTH?'background:var(--purple-light);color:var(--purple);':''}">${m}${m===CURRENT_MONTH?' ★':''}</th>`).join('')}
+          <th style="text-align:center;">Carry-over</th>
+        </tr></thead>
+        <tbody>${projects.map(proj => {
+          const duRow = awardSlots.find(r => r.project === proj);
+          const du = duRow ? duRow.du : '';
+          const carryOver = computeCarryOver(currentSlotAward, proj);
+          return `<tr>
+            <td style="font-size:0.82rem;font-weight:500;">${proj}</td>
+            <td style="font-size:0.72rem;color:var(--text-light);">${du}</td>
+            ${MONTHS.map(m => {
+              const slotRow = awardSlots.find(r => r.project === proj && r.month === m);
+              const slot = slotRow ? slotRow.slotsAllotted : 0;
+              const used = nominations.filter(n=>n.award===currentSlotAward&&n.project===proj&&n.month.toLowerCase().includes(m.toLowerCase())&&n.status==='Approve').length;
+              const remaining = slot - used;
+              return `<td style="text-align:center;${m===CURRENT_MONTH?'background:var(--purple-light);':''}">${slot>0?`<span style="color:${remaining>0?'var(--green)':'var(--red)'};font-weight:500;">${remaining}/${slot}</span>`:'-'}</td>`;
+            }).join('')}
+            <td style="text-align:center;color:var(--purple);font-weight:500;">${carryOver > 0 ? '+'+carryOver : '-'}</td>
+          </tr>`;
+        }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">★ = Current month (${CURRENT_MONTH}). Slots shown as remaining/total. Data loaded live from AwardSlots SharePoint list.</p>`;
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => { t.classList.remove('show'); }, 4000);
+}
+
+// ─── VIEW SWITCHER ────────────────────────────────────────────────────────────
+function toggleViewSwitcher() {
+  const sw = document.getElementById('viewSwitcher');
+  sw.style.display = sw.style.display === 'none' ? 'block' : 'none';
+}
+
+function switchUser(userId) {
+  const emp = EMPLOYEES.find(e => e.id === userId);
+  if (!emp) return;
+  currentUser = emp;
+  document.getElementById('viewSwitcher').style.display = 'none';
+  // Highlight active item
+  document.querySelectorAll('.sw-item').forEach(el => el.classList.remove('sw-active'));
+  event.currentTarget.classList.add('sw-active');
+  // Reset pages back to home
+  showPage('homePage');
+  renderLoggedIn();
+  // Reset approve/awardee tab state
+  currentApproveAward = '';
+  approveFilter = '';
+  approveStatusFilter = '';
+  awardeeFilter = '';
+  awardeeAwardFilter = '';
+  const roleLbl = isAdmin() ? 'Admin' : isApprover() ? 'Approver' : 'Employee';
+  showToast(`Switched to ${formatFullName(emp.name)} (${roleLbl} view)`, 'success');
+}
+
+// Close switcher when clicking outside
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('#viewSwitcher')?.parentElement;
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById('viewSwitcher').style.display = 'none';
+  }
+});
+// Use an IIFE (Immediately Invoked Function Expression) to safely use async/await
+// This avoids the "await only valid in async functions" browser error
+(async function init() {
+  // Wait for DOM to be ready
+  if (document.readyState === 'loading') {
+    await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
+  }
+
+  // Step 1: Show loading state
+  const notLoggedIn = document.getElementById('notLoggedIn');
+  if (notLoggedIn) {
+    notLoggedIn.innerHTML = `
+      <div style="text-align:center;padding:3rem 1rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
+        <div class="spinner" style="margin:0 auto 1rem;width:32px;height:32px;border-width:3px;"></div>
+        <p style="color:var(--text-light);font-size:0.875rem;">Loading Eureka Awards portal...</p>
+      </div>`;
+  }
+
+  // Step 2: Load all 3 SharePoint lists in parallel
+  await Promise.all([loadEmployees(), loadNominations(), loadSlots()]);
+
+  // Step 3: Auto-detect and log in the SharePoint user
+  await detectAndLoginUser();
+})();
+</script>
+</body>
+</html>
