@@ -424,9 +424,8 @@
       <!-- Not logged in state -->
       <div id="notLoggedIn" style="text-align:center;padding:3rem 1rem;">
         <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
-        <h2 style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">Detecting your Accenture identity...</h2>
-        <p style="color:var(--text-light);font-size:0.875rem;margin-bottom:1.5rem;">You'll be signed in automatically via SSO.</p>
-        <div class="spinner" style="margin:0 auto;"></div>
+        <div class="spinner" style="margin:0 auto;width:28px;height:28px;border-width:2px;"></div>
+        <p style="color:var(--text-light);font-size:0.875rem;margin-top:1rem;">Loading...</p>
       </div>
 
       <!-- Logged-in content -->
@@ -615,12 +614,22 @@ async function spPatch(listName, itemId, data) {
 
 // Get current logged-in SharePoint user
 async function spGetCurrentUser() {
-  const r = await fetch(`${SP.siteUrl}/_api/web/currentuser?$select=Title,Email,LoginName`, {
-    headers: { 'Accept': 'application/json;odata=verbose' },
-    credentials: 'include'
-  });
-  const d = await r.json();
-  return d.d;
+  // Abort after 3 seconds — if not on SharePoint, fail fast
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3000);
+  try {
+    const r = await fetch(`${SP.siteUrl}/_api/web/currentuser?$select=Title,Email,LoginName`, {
+      headers: { 'Accept': 'application/json;odata=verbose' },
+      credentials: 'include',
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+    const d = await r.json();
+    return d.d;
+  } catch(e) {
+    clearTimeout(timeout);
+    throw e;
+  }
 }
 
 // Check if current user is in a specific SharePoint group
