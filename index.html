@@ -1756,29 +1756,36 @@ document.addEventListener('click', (e) => {
   }
 });
 // Use an IIFE (Immediately Invoked Function Expression) to safely use async/await
-// This avoids the "await only valid in async functions" browser error
 (async function init() {
-  // Wait for DOM to be ready
   if (document.readyState === 'loading') {
     await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
   }
 
-  // Step 1: Show loading state
-  const notLoggedIn = document.getElementById('notLoggedIn');
-  if (notLoggedIn) {
-    notLoggedIn.innerHTML = `
-      <div style="text-align:center;padding:3rem 1rem;">
-        <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
-        <div class="spinner" style="margin:0 auto 1rem;width:32px;height:32px;border-width:3px;"></div>
-        <p style="color:var(--text-light);font-size:0.875rem;">Loading Eureka Awards portal...</p>
-      </div>`;
+  // Detect if running on SharePoint or external (GitHub Pages / local)
+  const isOnSharePoint = window.location.hostname.includes('sharepoint.com') ||
+                         window.location.hostname.includes('accenture.com');
+
+  if (isOnSharePoint) {
+    // On SharePoint: load all data then auto-login
+    const notLoggedIn = document.getElementById('notLoggedIn');
+    if (notLoggedIn) {
+      notLoggedIn.innerHTML = `
+        <div style="text-align:center;padding:3rem 1rem;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
+          <div class="spinner" style="margin:0 auto 1rem;width:32px;height:32px;border-width:3px;"></div>
+          <p style="color:var(--text-light);font-size:0.875rem;">Loading Eureka Awards portal...</p>
+        </div>`;
+    }
+    await Promise.all([loadEmployees(), loadNominations(), loadSlots()]);
+    await detectAndLoginUser();
+  } else {
+    // On GitHub Pages or local: use fallback data and show login immediately
+    EMPLOYEES = EMPLOYEES_FALLBACK;
+    nominations = [];
+    SLOT_DATA = [];
+    // Show login screen right away — no waiting
+    await detectAndLoginUser();
   }
-
-  // Step 2: Load all 3 SharePoint lists in parallel
-  await Promise.all([loadEmployees(), loadNominations(), loadSlots()]);
-
-  // Step 3: Auto-detect and log in the SharePoint user
-  await detectAndLoginUser();
 })();
 </script>
 </body>
