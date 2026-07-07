@@ -1338,7 +1338,7 @@ function computeCarryOver(awardId, project) {
   return carryOver;
 }
 
-function submitNomination() {
+async function submitNomination() {
   const isSelf = currentAward.nominator === 'Self';
   const justification = document.getElementById('nominationJustification').value.trim();
   const selectedDU = document.getElementById('fieldSelectDU').value;
@@ -1413,6 +1413,7 @@ function submitNomination() {
     const btn = document.querySelector('#nominateModal .btn-primary');
     if(btn){ btn.textContent = 'Submit nomination'; btn.disabled = false; }
   }
+}
 
 // ─── PAGES ────────────────────────────────────────────────────────────────────
 function showPage(pageId) {
