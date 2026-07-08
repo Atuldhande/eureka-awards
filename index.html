@@ -1764,8 +1764,7 @@ document.addEventListener('click', (e) => {
   }
 
   // Detect if running on SharePoint or external (GitHub Pages / local)
-  const isOnSharePoint = window.location.hostname.includes('sharepoint.com') ||
-                         window.location.hostname.includes('accenture.com');
+  const isOnSharePoint = true;
 
   if (isOnSharePoint) {
     // On SharePoint: load all data then auto-login
